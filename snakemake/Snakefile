@@ -1,0 +1,53 @@
+import os
+import pandas as pd
+
+configfile: "params.yaml"
+
+OUTDIR        = config["outdir"]
+BUSCO_LINEAGE = config["busco_lineage"]
+
+samples      = pd.read_csv(config["samplesheet"]).set_index("sample", drop=False)
+hifi_samples = samples[samples.technology == "hifi"].index.tolist()
+ont_samples  = samples[samples.technology == "ont"].index.tolist()
+
+
+def multiqc_inputs(sample):
+    """Return all QC output paths that must exist before MultiQC runs."""
+    tech = samples.loc[sample, "technology"]
+    base = f"{OUTDIR}/{sample}"
+    paths = [
+        f"{base}/raw_qc/fastqc/{sample}_fastqc.html",
+        f"{base}/contig_qc/busco/busco_output/short_summary.specific.{BUSCO_LINEAGE}.busco_output.txt",
+        f"{base}/contig_qc/quast/quast_output/report.tsv",
+        f"{base}/contig_qc/flagstat/{sample}.flagstat.txt",
+    ]
+    if tech == "ont":
+        paths += [
+            f"{base}/raw_qc/nanostat/nanostat_summary.txt",
+            f"{base}/raw_qc/nanoplot/NanoPlot-report.html",
+        ]
+    return paths
+
+
+include: "rules/fastqc.smk"
+include: "rules/nanostat.smk"
+include: "rules/nanoplot.smk"
+include: "rules/hifiasm.smk"
+include: "rules/flye.smk"
+include: "rules/medaka.smk"
+include: "rules/meryl.smk"
+include: "rules/merqury.smk"
+include: "rules/busco.smk"
+include: "rules/quast.smk"
+include: "rules/minimap2.smk"
+include: "rules/samtools_flagstat.smk"
+include: "rules/multiqc.smk"
+
+
+rule all:
+    input:
+        expand(
+            "{outdir}/{sample}/multiqc/multiqc_report.html",
+            outdir=OUTDIR,
+            sample=samples.index,
+        )

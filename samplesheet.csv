@@ -1,0 +1,3 @@
+sample,technology,fastq
+SAMPLE1,hifi,/path/to/sample1.hifi.fastq.gz
+SAMPLE2,ont,/path/to/sample2.ont.fastq.gz

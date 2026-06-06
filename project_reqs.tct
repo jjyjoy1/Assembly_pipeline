@@ -1,0 +1,12 @@
+Design and execute de novo whole genome assembly strategies for large and complex genomes (human, mouse, or similar).
+Run and iterate long-read genome assemblies using tools such as hifiasm, Verkko, Flye, Canu, and related assembly frameworks.
+Perform assembly polishing, scaffolding, and refinement to achieve high-quality, chromosome-scale (T2T) assemblies.
+Conduct quality control and validation using tools such as BUSCO, QUAST, Merqury, k-mer analysis, and read-mapping approaches.
+Work with Hi-C, optical mapping, and long-read sequencing data (PacBio HiFi / Oxford Nanopore) for scaffolding and phasing.
+Troubleshoot complex genome features including high heterozygosity, repeats, and structural variation.
+Perform haplotype-aware assembly and phasing, including trio binning where applicable.
+Develop, maintain, and optimize bioinformatics pipelines using Nextflow, Snakemake, or WDL.
+Operate workflows across Linux HPC environments and AWS cloud infrastructure.
+Maintain reproducible workflows using Git, containers (Docker/Singularity), and documentation best practices.
+Document results clearly and support downstream genome release or publication efforts.
+

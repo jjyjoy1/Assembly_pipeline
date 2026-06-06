@@ -1,0 +1,7 @@
+samplesheet: "samplesheet.csv"
+outdir: "results"
+flye_genome_size: "3g"
+hifiasm_opts: ""
+medaka_model: "r1041_e82_400bps_sup_v5.0.0"
+busco_lineage: "mammalia_odb10"
+threads: 16
